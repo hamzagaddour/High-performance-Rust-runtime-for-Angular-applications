@@ -1,0 +1,9 @@
+target/
+pkg/
+dist/
+node_modules/
+coverage/
+.angular/
+.env
+*.log
+

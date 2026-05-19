@@ -1,0 +1,19 @@
+{
+  "name": "@rust-angular/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "CLI scaffold for Rust Angular Runtime projects.",
+  "bin": {
+    "rust-angular": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "typescript": "^5.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  }
+}
+

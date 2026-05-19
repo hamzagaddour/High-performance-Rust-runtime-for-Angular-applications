@@ -1,0 +1,14 @@
+{
+  "name": "rust-angular-runtime-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test:rust": "cargo test --workspace",
+    "wasm:example": "wasm-pack build crates/example-engine --target web --out-dir ../../pkg/example-engine"
+  }
+}
+

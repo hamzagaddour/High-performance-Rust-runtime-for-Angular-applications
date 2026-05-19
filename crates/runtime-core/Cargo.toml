@@ -1,0 +1,12 @@
+[package]
+name = "rust-angular-runtime-core"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Shared Rust helpers for Angular-facing WebAssembly runtime packages."
+
+[dependencies]
+serde.workspace = true
+serde-wasm-bindgen.workspace = true
+wasm-bindgen.workspace = true

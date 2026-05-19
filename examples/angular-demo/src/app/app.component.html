@@ -1,0 +1,74 @@
+<main class="demo-shell">
+  <section class="summary-band">
+    <div>
+      <p class="eyebrow">Rust -> WebAssembly -> Angular</p>
+      <h1>Pricing engine powered by Rust</h1>
+      <p class="intro">
+        The Angular UI calls a Rust business engine compiled to WebAssembly and
+        consumes typed results through Angular Signals.
+      </p>
+    </div>
+    <div class="runtime-status" [class.is-loading]="loading()">
+      <span></span>
+      {{ loading() ? 'Running WASM' : 'WASM ready' }}
+    </div>
+  </section>
+
+  <section class="workspace">
+    <div class="control-panel">
+      <label for="amount">Invoice amount</label>
+      <div class="amount-row">
+        <span>$</span>
+        <input
+          id="amount"
+          type="number"
+          min="0"
+          step="5"
+          [value]="amount()"
+          (input)="onAmountInput($event)"
+        >
+      </div>
+      <input
+        class="range"
+        type="range"
+        min="0"
+        max="1000"
+        step="5"
+        [value]="amount()"
+        (input)="onAmountInput($event)"
+        aria-label="Invoice amount slider"
+      >
+      <p class="validation" [class.invalid]="validation()?.valid === false">
+        {{ validation()?.message ?? 'Amount is valid' }}
+      </p>
+    </div>
+
+    <div class="result-panel">
+      <div class="metric">
+        <span>Subtotal</span>
+        <strong>{{ breakdown()?.subtotal ?? 0 | currency }}</strong>
+      </div>
+      <div class="metric">
+        <span>Tax</span>
+        <strong>{{ breakdown()?.tax ?? 0 | currency }}</strong>
+      </div>
+      <div class="metric total">
+        <span>Total</span>
+        <strong>{{ breakdown()?.total ?? 0 | currency }}</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="details-band">
+    <div>
+      <h2>Typed WASM payload</h2>
+      <p>Returned by the generated `example-engine` package.</p>
+    </div>
+    <pre>{{ breakdown() | json }}</pre>
+  </section>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</main>
+
